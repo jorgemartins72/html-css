@@ -1,60 +1,110 @@
-# Material de Apoio - Dia 1: Fundamentos de HTML
+# Aula de CSS3 - Introdução aos Estilos
 
-## Introdução ao HTML Semântico
-- O que é HTML semântico e por que usar
-- Principais tags semânticas: <header>, <nav>, <main>, <section>, <article>, <footer>
+Nesta aula, vamos abordar as três principais formas de aplicar estilos CSS em uma página HTML:
 
-## Estrutura Básica de um Documento HTML
-```html
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <title>Título da Página</title>
-</head>
-<body>
-  <!-- Conteúdo aqui -->
-</body>
-</html>
-```
-
-## Elementos Essenciais
-- Títulos: <h1> a <h6>
-- Parágrafos: <p>
-- Listas: ordenadas (<ol>) e não ordenadas (<ul>)
-- Links: <a href="url">Texto</a>
-- Imagens: <img src="caminho" alt="descrição">
-
-## Formulários Básicos
-- Inputs: texto, email, senha, botão
-- Labels para acessibilidade
-- Exemplo simples:
-```html
-<form>
-  <label for="nome">Nome:</label>
-  <input type="text" id="nome" name="nome" />
-  <button type="submit">Enviar</button>
-</form>
-```
-
-## Navegação entre Páginas
-- Uso de links para criar navegação entre páginas HTML
-- Exemplo:
-```html
-<nav>
-  <ul>
-    <li><a href="index.html">Home</a></li>
-    <li><a href="pagina1.html">Página 1</a></li>
-    <li><a href="pagina2.html">Página 2</a></li>
-  </ul>
-</nav>
-```
-
-## Exercício Prático
-- Criar uma página principal com navegação para duas páginas adicionais
-- Usar tags semânticas para estruturar o conteúdo
-- Incluir formulários simples e links de navegação
+1. Código Inline
+2. Bloco <style>
+3. Importação de arquivo externo .css
 
 ---
 
-Este material pode ser usado para guiar a aula e servir de referência para os alunos.
+## 1. Código Inline
+
+O código inline é a aplicação direta do estilo no próprio elemento HTML, usando o atributo `style`.
+
+Exemplo:
+
+```html
+<p style="color: blue; font-size: 18px;">Este texto está azul e com fonte maior.</p>
+```
+
+**Vantagens:**
+- Rápido para aplicar estilos específicos e únicos.
+- Útil para testes rápidos.
+
+**Desvantagens:**
+- Dificulta a manutenção e reutilização.
+- Mistura conteúdo com apresentação, o que não é uma boa prática.
+
+---
+
+## 2. Bloco <style>
+
+O bloco `<style>` é usado para definir estilos CSS dentro do próprio arquivo HTML, geralmente dentro do `<head>`.
+
+Exemplo:
+
+```html
+<head>
+  <style>
+    p {
+      color: green;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+  <p>Este texto está verde e maior.</p>
+</body>
+```
+
+**Vantagens:**
+- Centraliza os estilos no documento.
+- Facilita a manutenção em um único arquivo.
+
+**Desvantagens:**
+- Estilos ficam restritos ao arquivo HTML.
+- Não reaproveitável em outras páginas.
+
+---
+
+## 3. Importando arquivo .css externo
+
+A forma mais recomendada para projetos maiores é importar um arquivo CSS externo usando a tag `<link>` no `<head>`.
+
+Exemplo:
+
+```html
+<head>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <p>Este texto será estilizado pelo arquivo externo.</p>
+</body>
+```
+
+Arquivo `styles.css`:
+
+```css
+p {
+  color: red;
+  font-size: 22px;
+}
+```
+
+**Vantagens:**
+- Separa conteúdo (HTML) da apresentação (CSS).
+- Facilita a reutilização e manutenção dos estilos.
+- Permite cache do arquivo CSS pelo navegador, melhorando performance.
+
+---
+
+### Resumo
+
+| Método           | Vantagens                  | Desvantagens                  |
+|------------------|----------------------------|------------------------------|
+| Inline           | Rápido e direto            | Difícil manutenção e reutilização |
+| Bloco <style> | Centralizado no HTML       | Não reutilizável entre páginas |
+| Arquivo externo  | Separação e reutilização   | Requer arquivo adicional      |
+
+---
+
+### Exercício prático
+
+1. Crie um arquivo HTML que contenha um parágrafo estilizado com código inline.
+2. Adicione um bloco `<style>` para estilizar outro parágrafo.
+3. Crie um arquivo CSS externo e importe-o para estilizar um terceiro parágrafo.
+
+---
+
+Esta aula serve como base para entender as formas de aplicar CSS3 em seus projetos. Nas próximas aulas, aprofundaremos nas propriedades e seletores CSS.
